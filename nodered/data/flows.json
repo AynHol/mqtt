@@ -2,7 +2,15 @@
     {
         "id": "48074830771c7dad",
         "type": "tab",
-        "label": "Fluxo 1",
+        "label": "IOT -> MQTT -> DB -> WS",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c61d6efcb49a7bd9",
+        "type": "tab",
+        "label": "IOT - HTTP",
         "disabled": false,
         "info": "",
         "env": []
@@ -63,11 +71,74 @@
         "uriTabActive": "tab-uri-simple"
     },
     {
-        "id": "8ac3b3cba4fd1c43",
+        "id": "1e02a0852497617c",
         "type": "mqtt in",
         "z": "48074830771c7dad",
-        "name": "",
-        "topic": "#",
+        "name": "Device-info",
+        "topic": "device/+/info",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "0ee8874c5159bb3a",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 100,
+        "y": 100,
+        "wires": [
+            [
+                "38d90c0e89aaddba"
+            ]
+        ]
+    },
+    {
+        "id": "edea354b2ea57f8d",
+        "type": "mqtt in",
+        "z": "48074830771c7dad",
+        "name": "Device-Status",
+        "topic": "device/+/status",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "0ee8874c5159bb3a",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 110,
+        "y": 180,
+        "wires": [
+            [
+                "75306e5d1ee833bd"
+            ]
+        ]
+    },
+    {
+        "id": "131b1497a48e85f8",
+        "type": "mqtt in",
+        "z": "48074830771c7dad",
+        "name": "Device Telemetry",
+        "topic": "device/+/telemetry",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "0ee8874c5159bb3a",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 260,
+        "wires": [
+            [
+                "bafa37ad93383c4e"
+            ]
+        ]
+    },
+    {
+        "id": "12639f5d58f1d5a3",
+        "type": "mqtt in",
+        "z": "48074830771c7dad",
+        "name": "Device ACK",
+        "topic": "device/+/ack",
         "qos": "2",
         "datatype": "auto-detect",
         "broker": "0ee8874c5159bb3a",
@@ -75,76 +146,14 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 170,
-        "y": 140,
-        "wires": [
-            [
-                "39214f22ef41ec15"
-            ]
-        ]
-    },
-    {
-        "id": "39214f22ef41ec15",
-        "type": "debug",
-        "z": "48074830771c7dad",
-        "name": "debug 1",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 380,
-        "y": 140,
-        "wires": []
-    },
-    {
-        "id": "f62653cb62b0ec36",
-        "type": "inject",
-        "z": "48074830771c7dad",
-        "name": "Injetar",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "{\"Teste\":\"ok\"}",
-        "payloadType": "json",
-        "x": 130,
-        "y": 240,
-        "wires": [
-            [
-                "c0afe32a9aa0c839"
-            ]
-        ]
-    },
-    {
-        "id": "ca1cfcf0fecb1a85",
-        "type": "mongodb4",
-        "z": "48074830771c7dad",
-        "clientNode": "5c2c38c076875e9b",
-        "mode": "collection",
-        "collection": "testes",
-        "operation": "insertOne",
-        "output": "toArray",
-        "maxTimeMS": "0",
-        "handleDocId": false,
-        "name": "",
-        "x": 580,
-        "y": 240,
+        "x": 110,
+        "y": 340,
         "wires": [
             []
         ]
     },
     {
-        "id": "c0afe32a9aa0c839",
+        "id": "38d90c0e89aaddba",
         "type": "uuid",
         "z": "48074830771c7dad",
         "uuidVersion": "v4",
@@ -154,12 +163,345 @@
         "name": "",
         "field": "payload._id",
         "fieldType": "msg",
-        "x": 370,
-        "y": 240,
+        "x": 350,
+        "y": 100,
         "wires": [
             [
-                "ca1cfcf0fecb1a85"
+                "724fe9f27cc74550"
             ]
         ]
+    },
+    {
+        "id": "724fe9f27cc74550",
+        "type": "function",
+        "z": "48074830771c7dad",
+        "name": "Parse Info -> Device Upsert -> WS",
+        "func": "const deviceId = msg.payload.device_id;\nif(!deviceId) return null;\n\nmsg.collection = \"devices\";\nmsg.operation = \"updateOne\";\n\nconst update = {\n    $set: {\n        device_id: deviceId,\n        model: msg.payload.model || null,\n        firmware: msg.payload.firmware || null,\n        ip_address: msg.payload.ip_address || null,\n        location: msg.payload.location || null,\n        update_at: new Date(),\n        status: {\n            last_info_ts: new Date(),\n        },\n        raw: JSON.stringify(msg.payload)\n    },\n    $setOnInsert: { created_at: new Date(), _id: msg.payload._id }\n}\n\nmsg.payload = [{ device_id: deviceId }, update, { upsert: true }];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 100,
+        "wires": [
+            [
+                "b50d9a815216156e"
+            ]
+        ]
+    },
+    {
+        "id": "c7c9b76100571d6e",
+        "type": "function",
+        "z": "48074830771c7dad",
+        "name": "Parse Status -> WS",
+        "func": "const retain = !!msg.retain;\nlet data = {};\ntry { \n    data = (typeof msg.payload === 'string') ? JSON.parse(msg.payload) : msg.payload;\n} catch { \n    return null;\n}\n\nconst parts = (msg.topic || '').split('/');\nconst device_id = parts[1];\nif (!device_id) return null;\n\nconst now = new Date();\nconst set = { 'status.last_seen': now, updated_at: now };\n\nif (data.type === 'state') {\n    if (data.target && data.target.startsWith('led_')){\n        set[`state.leds.${data.target}`] = (data.state === 'on');\n    } \n\n    if (data.target === 'servo_1' && Number.isFinite(+data.angle)){\n        set['state.servo_1'] = +data.angle;\n    }\n\n    if (data.target === 'motor1' && data.state) {\n        set['state.motor1'] = (data.state === 'on');\n    }\n    set['state.updated_at'] = now;\n} else if (data.type === 'snapshot') {\n    if (data.leds) {\n        for (const k of Object.keys(data.leds)) {\n            set[`state.leds.${k}`] = !!data.leds[k]\n        };\n    }\n    \n    if (Number.isFinite(+data.servo_1)) { \n        set['state.servo_1'] = +data.servo_1\n    };\n\n    if (typeof data.motor1 === 'boolean') {\n        set['state.motor1'] = data.motor1;\n    }\n\n    set['state.updated_at'] = now;\n} else if (data.type === 'ping') {\n    // presença apenas\n}\n\nmsg.collection = 'devices';\nmsg.operation = 'updateOne';\nmsg.payload = [\n    { device_id }, \n    { $set: set, $setOnInsert: { created_at: now, device_id, _id: msg.payload._id } }, \n    { upsert: true }\n];\nmsg._wsEvent = { kind: 'status', id: device_id, data, retain };\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 590,
+        "y": 180,
+        "wires": [
+            [
+                "b50d9a815216156e"
+            ]
+        ]
+    },
+    {
+        "id": "243214c2aa4ce5d7",
+        "type": "function",
+        "z": "48074830771c7dad",
+        "name": "Parse Telemetry -> WS",
+        "func": "let data = {}\ntry {\n    data = (typeof msg.payload === 'string') ? JSON.parse(msg.payload) : msg.payload;\n}catch {\n    return null;\n}\n\nconst device_id = (msg.topic || '').split(\"/\")[1];\nif(!device_id) return null;\n\nconst obj = {\n    _id: msg.payload._id,\n    device_id,\n    sensor: msg.payload.sensor || 'unknown',\n    unit: msg.payload.unit || null,\n    value: msg.payload.value || null,\n    created_at: new Date(msg.payload.ts || Date.now()),\n    source: 'telemetry'\n}\n\nconst reading = {   \n    collection: 'readings',\n    operation: 'insertOne',\n    payload: obj\n}\n\nconst devices = {\n    collection: 'devices',\n    operation: 'updateOne',\n    payload: [\n        { device_id },\n        { \n            $set: { 'status.last_seen': new Date(), updated_at: new Date() },\n            $setOnInsert: { created_at: new Date(), device_id, _id: msg.payload._id }\n        },\n        { upsert: true }\n    ]\n}\n\nreturn [devices, reading]",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 260,
+        "wires": [
+            [
+                "b50d9a815216156e",
+                "acc2fe1be13720e6"
+            ]
+        ]
+    },
+    {
+        "id": "b50d9a815216156e",
+        "type": "mongodb4",
+        "z": "48074830771c7dad",
+        "clientNode": "5c2c38c076875e9b",
+        "mode": "collection",
+        "collection": "",
+        "operation": "",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "Device",
+        "x": 930,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "acc2fe1be13720e6",
+        "type": "mongodb4",
+        "z": "48074830771c7dad",
+        "clientNode": "5c2c38c076875e9b",
+        "mode": "collection",
+        "collection": "",
+        "operation": "",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "Readings",
+        "x": 940,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "75306e5d1ee833bd",
+        "type": "uuid",
+        "z": "48074830771c7dad",
+        "uuidVersion": "v4",
+        "namespaceType": "",
+        "namespace": "",
+        "namespaceCustom": "",
+        "name": "",
+        "field": "payload._id",
+        "fieldType": "msg",
+        "x": 350,
+        "y": 180,
+        "wires": [
+            [
+                "c7c9b76100571d6e"
+            ]
+        ]
+    },
+    {
+        "id": "bafa37ad93383c4e",
+        "type": "uuid",
+        "z": "48074830771c7dad",
+        "uuidVersion": "v4",
+        "namespaceType": "",
+        "namespace": "",
+        "namespaceCustom": "",
+        "name": "",
+        "field": "payload._id",
+        "fieldType": "msg",
+        "x": 350,
+        "y": 260,
+        "wires": [
+            [
+                "243214c2aa4ce5d7"
+            ]
+        ]
+    },
+    {
+        "id": "3cccd76f4c640679",
+        "type": "http in",
+        "z": "c61d6efcb49a7bd9",
+        "name": "GET Devices",
+        "url": "/api/devices",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 130,
+        "y": 160,
+        "wires": [
+            [
+                "111cc03095101afe"
+            ]
+        ]
+    },
+    {
+        "id": "4579617a2425cd12",
+        "type": "http in",
+        "z": "c61d6efcb49a7bd9",
+        "name": "POST Command",
+        "url": "/api/devices/:id/cmd",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 120,
+        "y": 320,
+        "wires": [
+            [
+                "10ec770d7f9b28bf",
+                "6a673f92e276b7e2"
+            ]
+        ]
+    },
+    {
+        "id": "111cc03095101afe",
+        "type": "function",
+        "z": "c61d6efcb49a7bd9",
+        "name": "Find All Devices",
+        "func": "msg.collection = \"devices\";\nmsg.operation = \"find\";\nmsg.payload = [{}, { sort: { 'status.online': -1, device_id: 1 }}]\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 160,
+        "wires": [
+            [
+                "d2ac4294fe2249e7"
+            ]
+        ]
+    },
+    {
+        "id": "6a673f92e276b7e2",
+        "type": "uuid",
+        "z": "c61d6efcb49a7bd9",
+        "uuidVersion": "v4",
+        "namespaceType": "",
+        "namespace": "",
+        "namespaceCustom": "",
+        "name": "",
+        "field": "payload._id",
+        "fieldType": "msg",
+        "x": 350,
+        "y": 320,
+        "wires": [
+            [
+                "c97bac17b7990d62"
+            ]
+        ]
+    },
+    {
+        "id": "c97bac17b7990d62",
+        "type": "function",
+        "z": "c61d6efcb49a7bd9",
+        "name": "Create Command",
+        "func": "const deviceId = msg.req.params.id;\nconst command = msg.req.body;\n\n\nconst value = (typeof command.on === 'boolean') ? { on: command.on } : { angle: +command.angle };\nconst commandDb = {\n    _id: msg.payload._id,\n    device_id: deviceId,\n    target: command.target,\n    payload: value,\n    corr: command.corr,\n    request_by: 'dashboard',\n    request_at: new Date(),\n    ack: null,\n    status: 'sent',\n    delivery: {\n        sent_ts: new Date()\n    },\n    error: null\n}\n\nconst msgInsert = {\n    collection: \"commands\",\n    operation: \"insertOne\",\n    payload: [commandDb]\n}\n\nconst httpResponse = { statusCode: 200,  payload: { ok: true, corr: commandDb.corr } }\n\nconst publishMqtt ={\n    topic: `device/${deviceId}/cmd`,\n    payload: {\n        target: command.target,\n        ...value,\n        corr: command.corr\n    },\n    qos: 1,\n    retain: false\n}\n\nreturn [msgInsert, httpResponse, publishMqtt];\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 590,
+        "y": 320,
+        "wires": [
+            [
+                "bc6d2d248fed8773"
+            ],
+            [
+                "dd534acad545f7f9"
+            ],
+            [
+                "bf483b049d51f319"
+            ]
+        ]
+    },
+    {
+        "id": "10ec770d7f9b28bf",
+        "type": "debug",
+        "z": "c61d6efcb49a7bd9",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 360,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "d2ac4294fe2249e7",
+        "type": "mongodb4",
+        "z": "c61d6efcb49a7bd9",
+        "clientNode": "5c2c38c076875e9b",
+        "mode": "collection",
+        "collection": "",
+        "operation": "",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "Devices",
+        "x": 620,
+        "y": 160,
+        "wires": [
+            [
+                "8d796ec563840aa0"
+            ]
+        ]
+    },
+    {
+        "id": "8d796ec563840aa0",
+        "type": "http response",
+        "z": "c61d6efcb49a7bd9",
+        "name": "REPLY - 200 JSON",
+        "statusCode": "200",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "x": 870,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "bc6d2d248fed8773",
+        "type": "mongodb4",
+        "z": "c61d6efcb49a7bd9",
+        "clientNode": "5c2c38c076875e9b",
+        "mode": "collection",
+        "collection": "",
+        "operation": "",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "Commands",
+        "x": 850,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dd534acad545f7f9",
+        "type": "http response",
+        "z": "c61d6efcb49a7bd9",
+        "name": "REPLY - 200",
+        "statusCode": "",
+        "headers": {},
+        "x": 850,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "bf483b049d51f319",
+        "type": "mqtt out",
+        "z": "c61d6efcb49a7bd9",
+        "name": "Send Command Device",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "0ee8874c5159bb3a",
+        "x": 890,
+        "y": 400,
+        "wires": []
     }
 ]
