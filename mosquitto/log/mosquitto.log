@@ -525,3 +525,167 @@ To fix this, use `chmod 0700 /mosquitto/config/passwd`.
 1759262952: Client nodered981126c1cae10d3a disconnected.
 1759262953: mosquitto version 2.0.22 terminating
 1759262953: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1759268461: mosquitto version 2.0.22 starting
+1759268461: Config loaded from /mosquitto/config/mosquitto.conf.
+1759268461: Warning: File /mosquitto/config/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/passwd`.
+1759268461: Opening ipv4 listen socket on port 1883.
+1759268461: Opening websockets listen socket on port 9001.
+1759268461: mosquitto version 2.0.22 running
+1759268468: New connection from 172.18.0.4:40208 on port 1883.
+1759268468: New client connected from 172.18.0.4:40208 as noderedbe85fd7a41ccac7e (p2, c1, k60, u'aluno').
+1759269786: New client connected from 172.18.0.1:40076 as esp32-001-web-mg73t39p-1e1843 (p2, c1, k60, u'aluno').
+1759270113: Client esp32-001-web-mg73t39p-1e1843 closed its connection.
+1759270261: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1759270262: New client connected from 172.18.0.1:45756 as esp32-001-web-mg73t39p-1e1843 (p2, c1, k60, u'aluno').
+1759270322: Client esp32-001-web-mg73t39p-1e1843 closed its connection.
+1759270382: New client connected from 172.18.0.1:47756 as esp32-001-web-mg73t39p-1e1843 (p2, c1, k60, u'aluno').
+1759270442: Client esp32-001-web-mg73t39p-1e1843 closed its connection.
+1759270474: New client connected from 172.18.0.1:38270 as esp32-001-web-mg73t39p-1e1843 (p2, c1, k60, u'aluno').
+1759270474: Client esp32-001-web-mg73t39p-1e1843 closed its connection.
+1759270476: New client connected from 172.18.0.1:54842 as esp32-001-web-mg73t39p-1e1843 (p2, c1, k60, u'aluno').
+1759270478: Client noderedbe85fd7a41ccac7e disconnected.
+1759270478: New connection from 172.18.0.4:50234 on port 1883.
+1759270478: New client connected from 172.18.0.4:50234 as nodered27289b21e9c25087 (p2, c1, k60, u'aluno').
+1759270487: Client esp32-001-web-mg73t39p-1e1843 closed its connection.
+1759270508: New client connected from 172.18.0.1:40776 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759270841: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759270982: New client connected from 172.18.0.1:54348 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759271042: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759271102: New client connected from 172.18.0.1:46356 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759271162: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759271222: New client connected from 172.18.0.1:52990 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759271282: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759271342: New client connected from 172.18.0.1:43088 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759271402: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759271462: New client connected from 172.18.0.1:44876 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759271522: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759271582: New client connected from 172.18.0.1:38174 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759271642: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759271702: New client connected from 172.18.0.1:51330 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759271762: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759271822: New client connected from 172.18.0.1:53042 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759271882: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759271942: New client connected from 172.18.0.1:40600 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759272002: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759272062: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1759272062: New client connected from 172.18.0.1:60650 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759272122: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759272182: New client connected from 172.18.0.1:52380 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759272242: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759272302: New client connected from 172.18.0.1:60254 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759272362: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759272422: New client connected from 172.18.0.1:48360 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759272482: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759272542: New client connected from 172.18.0.1:52892 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759272602: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759272662: New client connected from 172.18.0.1:38136 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759272722: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759272782: New client connected from 172.18.0.1:56066 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759272842: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759272867: Client nodered27289b21e9c25087 disconnected.
+1759272867: New connection from 172.18.0.4:55440 on port 1883.
+1759272867: New client connected from 172.18.0.4:55440 as noderede716c3f1315f55c6 (p2, c1, k60, u'aluno').
+1759272886: New client connected from 172.18.0.1:50164 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759272886: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759272887: New client connected from 172.18.0.1:54626 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759273130: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759273188: New client connected from 172.18.0.1:33218 as esp32-001-web-mg748kcb-38a024 (p2, c1, k60, u'aluno').
+1759273195: Client esp32-001-web-mg748kcb-38a024 closed its connection.
+1759273197: New client connected from 172.18.0.1:40104 as esp32-001-web-mg75u6od-9451fb (p2, c1, k60, u'aluno').
+1759273559: Client esp32-001-web-mg75u6od-9451fb closed its connection.
+1759273682: New client connected from 172.18.0.1:33902 as esp32-001-web-mg75u6od-9451fb (p2, c1, k60, u'aluno').
+1759273742: Client esp32-001-web-mg75u6od-9451fb closed its connection.
+1759273802: New client connected from 172.18.0.1:57278 as esp32-001-web-mg75u6od-9451fb (p2, c1, k60, u'aluno').
+1759273862: Client esp32-001-web-mg75u6od-9451fb closed its connection.
+1759273863: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1759273922: New client connected from 172.18.0.1:40074 as esp32-001-web-mg75u6od-9451fb (p2, c1, k60, u'aluno').
+1759273982: Client esp32-001-web-mg75u6od-9451fb closed its connection.
+1759274042: New client connected from 172.18.0.1:39890 as esp32-001-web-mg75u6od-9451fb (p2, c1, k60, u'aluno').
+1759274102: Client esp32-001-web-mg75u6od-9451fb closed its connection.
+1759274162: New client connected from 172.18.0.1:48990 as esp32-001-web-mg75u6od-9451fb (p2, c1, k60, u'aluno').
+1759274222: Client esp32-001-web-mg75u6od-9451fb closed its connection.
+1759274282: New client connected from 172.18.0.1:43538 as esp32-001-web-mg75u6od-9451fb (p2, c1, k60, u'aluno').
+1759274342: Client esp32-001-web-mg75u6od-9451fb closed its connection.
+1759274402: New client connected from 172.18.0.1:47602 as esp32-001-web-mg75u6od-9451fb (p2, c1, k60, u'aluno').
+1759274417: Client esp32-001-web-mg75u6od-9451fb closed its connection.
+1759274417: New client connected from 172.18.0.1:51860 as esp32-001-web-mg75u6od-9451fb (p2, c1, k60, u'aluno').
+1759274647: Client noderede716c3f1315f55c6 disconnected.
+1759274647: New connection from 172.18.0.4:49532 on port 1883.
+1759274647: New client connected from 172.18.0.4:49532 as nodereda051fd1434a40d3d (p2, c1, k60, u'aluno').
+1759274658: Client esp32-001-web-mg75u6od-9451fb closed its connection.
+1759274659: New client connected from 172.18.0.1:38724 as esp32-001-web-mg76piyy-325a59 (p2, c1, k60, u'aluno').
+1759274987: Client nodereda051fd1434a40d3d disconnected.
+1759274987: New connection from 172.18.0.4:42448 on port 1883.
+1759274987: New client connected from 172.18.0.4:42448 as noderedf6c87bf0f2c39cd6 (p2, c1, k60, u'aluno').
+1759275028: Client noderedf6c87bf0f2c39cd6 disconnected.
+1759275028: New connection from 172.18.0.4:54656 on port 1883.
+1759275028: New client connected from 172.18.0.4:54656 as noderedb4ffc89c2f75fb15 (p2, c1, k60, u'aluno').
+1759275056: Client noderedb4ffc89c2f75fb15 disconnected.
+1759275056: New connection from 172.18.0.4:43936 on port 1883.
+1759275056: New client connected from 172.18.0.4:43936 as noderedeb18d31d068014d9 (p2, c1, k60, u'aluno').
+1759275172: Client noderedeb18d31d068014d9 disconnected.
+1759275172: New connection from 172.18.0.4:56598 on port 1883.
+1759275172: New client connected from 172.18.0.4:56598 as nodered639fae6fcb3899e4 (p2, c1, k60, u'aluno').
+1759275186: Client nodered639fae6fcb3899e4 disconnected.
+1759275186: New connection from 172.18.0.4:47778 on port 1883.
+1759275186: New client connected from 172.18.0.4:47778 as nodered5aa54522897714f3 (p2, c1, k60, u'aluno').
+1759275300: Client nodered5aa54522897714f3 disconnected.
+1759275301: New connection from 172.18.0.4:50426 on port 1883.
+1759275301: New client connected from 172.18.0.4:50426 as nodered5f57f398571b0ee3 (p2, c1, k60, u'aluno').
+1759275456: Client esp32-001-web-mg76piyy-325a59 closed its connection.
+1759275469: Client nodered5f57f398571b0ee3 disconnected.
+1759275469: New connection from 172.18.0.4:49382 on port 1883.
+1759275469: New client connected from 172.18.0.4:49382 as nodered3bf9c1d885b7cd49 (p2, c1, k60, u'aluno').
+1759275477: New client connected from 172.18.0.1:54434 as esp32-001-web-mg76piyy-325a59 (p2, c1, k60, u'aluno').
+1759275557: Client nodered3bf9c1d885b7cd49 disconnected.
+1759275557: New connection from 172.18.0.4:46560 on port 1883.
+1759275557: New client connected from 172.18.0.4:46560 as nodered8550bd43bd2c3145 (p2, c1, k60, u'aluno').
+1759275664: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1759275821: Client nodered8550bd43bd2c3145 disconnected.
+1759275821: New connection from 172.18.0.4:37126 on port 1883.
+1759275821: New client connected from 172.18.0.4:37126 as nodered69959ba4c446d5e0 (p2, c1, k60, u'aluno').
+1759275871: Client nodered69959ba4c446d5e0 disconnected.
+1759275871: New connection from 172.18.0.4:45710 on port 1883.
+1759275871: New client connected from 172.18.0.4:45710 as nodered62cbca7a23a071d9 (p2, c1, k60, u'aluno').
+1759277465: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1759278685: Client nodered62cbca7a23a071d9 disconnected.
+1759278685: New connection from 172.18.0.4:52038 on port 1883.
+1759278685: New client connected from 172.18.0.4:52038 as noderedcf88fa437d5e31e9 (p2, c1, k60, u'aluno').
+1759279199: Client esp32-001-web-mg76piyy-325a59 closed its connection.
+1759279262: Client noderedcf88fa437d5e31e9 disconnected.
+1759279262: New connection from 172.18.0.4:36044 on port 1883.
+1759279262: New client connected from 172.18.0.4:36044 as nodered44cb13e24acb4593 (p2, c1, k60, u'aluno').
+1759279266: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1759279269: New client connected from 172.18.0.1:44084 as esp32-001-web-mg76piyy-325a59 (p2, c1, k60, u'aluno').
+1759279556: Client esp32-001-web-mg76piyy-325a59 closed its connection.
+1759279682: New client connected from 172.18.0.1:45646 as esp32-001-web-mg76piyy-325a59 (p2, c1, k60, u'aluno').
+1759279742: Client esp32-001-web-mg76piyy-325a59 closed its connection.
+1759279802: New client connected from 172.18.0.1:42492 as esp32-001-web-mg76piyy-325a59 (p2, c1, k60, u'aluno').
+1759279862: Client esp32-001-web-mg76piyy-325a59 closed its connection.
+1759279922: New client connected from 172.18.0.1:45558 as esp32-001-web-mg76piyy-325a59 (p2, c1, k60, u'aluno').
+1759279982: Client esp32-001-web-mg76piyy-325a59 closed its connection.
+1759280042: New client connected from 172.18.0.1:46594 as esp32-001-web-mg76piyy-325a59 (p2, c1, k60, u'aluno').
+1759280102: Client esp32-001-web-mg76piyy-325a59 closed its connection.
+1759280162: New client connected from 172.18.0.1:52764 as esp32-001-web-mg76piyy-325a59 (p2, c1, k60, u'aluno').
+1759280222: Client esp32-001-web-mg76piyy-325a59 closed its connection.
+1759280282: New client connected from 172.18.0.1:45366 as esp32-001-web-mg76piyy-325a59 (p2, c1, k60, u'aluno').
+1759280342: Client esp32-001-web-mg76piyy-325a59 closed its connection.
+1759280402: New client connected from 172.18.0.1:38192 as esp32-001-web-mg76piyy-325a59 (p2, c1, k60, u'aluno').
+1759280431: Client nodered44cb13e24acb4593 disconnected.
+1759280431: New connection from 172.18.0.4:57762 on port 1883.
+1759280431: New client connected from 172.18.0.4:57762 as nodered28bc2f3dba7eeb43 (p2, c1, k60, u'aluno').
+1759280436: Client esp32-001-web-mg76piyy-325a59 closed its connection.
+1759280436: New client connected from 172.18.0.1:35444 as esp32-001-web-mg76piyy-325a59 (p2, c1, k60, u'aluno').
+1759280437: Client esp32-001-web-mg76piyy-325a59 closed its connection.
+1759280443: New client connected from 172.18.0.1:35448 as esp32-001-web-mg7a5hne-624797 (p2, c1, k60, u'aluno').
+1759280568: Client nodered28bc2f3dba7eeb43 disconnected.
+1759280568: New connection from 172.18.0.4:36610 on port 1883.
+1759280568: New client connected from 172.18.0.4:36610 as noderedd1ae81bae949162b (p2, c1, k60, u'aluno').
+1759280576: Client noderedd1ae81bae949162b disconnected.
+1759280576: New connection from 172.18.0.4:42152 on port 1883.
+1759280576: New client connected from 172.18.0.4:42152 as nodered84b7268711208341 (p2, c1, k60, u'aluno').
+1759280602: Client esp32-001-web-mg7a5hne-624797 closed its connection.
+1759280611: Client nodered84b7268711208341 disconnected.
+1759280612: mosquitto version 2.0.22 terminating
+1759280612: Saving in-memory database to /mosquitto/data//mosquitto.db.
